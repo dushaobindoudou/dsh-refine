@@ -5,6 +5,33 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.2] - 2026-09-30
+
+dsh 0.2.0 compatibility release. No code changes.
+
+### Changed
+
+- **Widen the dsh peer ranges for dsh 0.2.0** (install-gate adaptation,
+  audited against the npm tarballs of 0.1.7-rc.1 → 0.2.0-rc.2): the plugin
+  manager evaluates `@deepseek-ai/dsh-*` peers with
+  `semver.satisfies(runtime, range, {includePrerelease: true})`, so
+  `^0.1.5-rc.2` still admits 0.2.0-rc.x (prerelease ordering) but would
+  **reject dsh 0.2.0 final**. Peers `@deepseek-ai/dsh-home-paths` and
+  `@deepseek-ai/dsh-typert-protocol` are now `^0.1.5-rc.2 || ^0.2.0-rc.2`;
+  the matching `overrides` entries carry the identical literal (npm
+  publishes fail otherwise). Both sub-packages publish 0.2.0-rc.2, so the
+  dev tree now resolves against it.
+- **0.2.0-rc.2 contract audit (zero breakage)**: every surface this plugin
+  touches is additive between 0.1.7-rc.1 and 0.2.0-rc.2 — typert-protocol is
+  code-identical; the `commands` service (dsh-cmdline) is unchanged;
+  `tools` only gained an optional approval `displayReason`; `agents`
+  (dsh-agent) is code-identical; the web-app slot graph only adds
+  telemetry/shortcuts rows.
+- **Engine dev tree bumped to dsh-continual-harness 0.3.2** (published
+  2026-09-24; budget / cache-detect / command updates). The dependency range
+  stays `^0.3.1`, which already admits 0.3.2 — smoke-host verified against
+  the new engine.
+
 ## [1.2.1] - 2026-09-18
 
 dsh 0.1.5-rc.2 compatibility release.
