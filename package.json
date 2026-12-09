@@ -1,18 +1,22 @@
 {
   "name": "dsh-refine",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "DeepSeek Harness (dsh) plugin: a shell around the dsh-continual-harness self-refinement engine — mounts the engine itself and owns /refine (status / entry browsing / refinement history / one-click rollback / scoped triggers) plus a settings panel; engine still optional at runtime.",
+  "icon": "./icon.svg",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
     "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json",
     "./engine": "./lib/engine.js"
   },
   "files": [
     "lib",
+    "locale",
+    "icon.svg",
     "cordis.patch.yml",
     "README.md",
     "README.zh-CN.md",
@@ -81,6 +85,7 @@
     "node": ">=18"
   },
   "devDependencies": {
+    "@deepseek-ai/cordis": "^4.1.0",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.8.1"
   },

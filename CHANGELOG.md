@@ -5,6 +5,27 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.3] - 2026-11-11
+
+### Fixed
+
+- **Settings-panel buttons no longer grow after the dsh 0.2 settings rewrite.**
+  Both button styles ended with `font: "inherit"`, and React applies style
+  keys in insertion order — the CSS `font` shorthand resets `font-size` and
+  `font-weight`, so a trailing `font: "inherit"` silently overrode the
+  `fontSize: 13` written above it. Against the 14px base the new settings
+  shell inherits, every button in the Refine panel rendered a size too large.
+  `font` is now applied first, before the longhand values.
+
+### Added
+
+- Plugin-directory display resources: `icon.svg` plus `locale/en.json` and
+  `locale/zh.json` carrying a localized `meta.title` / `meta.description`.
+  Both are exported (`./locale/*.json`) and shipped in the tarball, so the
+  Refine row in the plugin list shows a real bilingual title, description and
+  icon instead of package-name defaults. The panel's own dictionaries stay
+  registered inline through the host `locale` service, unchanged.
+
 ## [1.2.2] - 2026-09-30
 
 dsh 0.2.0 compatibility release. No code changes.

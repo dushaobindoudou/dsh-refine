@@ -1,0 +1,17 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M26.6 12.2A10.4 10.4 0 0 0 8 16.4" stroke="url(#rf_arc1)" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M9.4 23.8A10.4 10.4 0 0 0 28 19.6" stroke="url(#rf_arc2)" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M26.9 7.2V12.6H21.5" stroke="#67C7FE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M9.1 28.8V23.4H14.5" stroke="#3F77D8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M18 14.2l1.5 3.4 3.4 1.5-3.4 1.5L18 24l-1.5-3.4-3.4-1.5 3.4-1.5L18 14.2Z" fill="#F2AF63" />
+  <defs>
+    <linearGradient id="rf_arc1" x1="8" y1="16.4" x2="26.6" y2="12.2" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3F77D8" />
+      <stop offset="1" stop-color="#67C7FE" />
+    </linearGradient>
+    <linearGradient id="rf_arc2" x1="9.4" y1="23.8" x2="28" y2="19.6" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67C7FE" />
+      <stop offset="1" stop-color="#3F77D8" />
+    </linearGradient>
+  </defs>
+</svg>
